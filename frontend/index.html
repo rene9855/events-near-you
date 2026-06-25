@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="da">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Find begivenheder nær dig — sport, musik, kultur og mere." />
+    <title>Events Near You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <p class="eyebrow">Begivenheder nær dig</p>
+            <h1>Events Near You</h1>
+          </div>
+          <div class="city-picker">
+            <label for="city">By</label>
+            <select id="city" aria-label="Vælg by">
+              <option value="Aalborg" selected>Aalborg</option>
+              <option value="København">København</option>
+              <option value="Aarhus">Aarhus</option>
+              <option value="Odense">Odense</option>
+            </select>
+          </div>
+        </div>
+        <p class="subtitle" id="date-label">Indlæser...</p>
+      </header>
+
+      <section class="view-toggle" aria-label="Visning">
+        <button class="view-btn active" data-view="today" type="button">I dag</button>
+        <button class="view-btn" data-view="upcoming" type="button">Kommende</button>
+      </section>
+
+      <section class="filters" aria-label="Filtrer kategori">
+        <div class="filter-scroll" id="category-filters"></div>
+      </section>
+
+      <main>
+        <section class="section" id="today-section">
+          <div class="section-head">
+            <h2>Dagens højdepunkter</h2>
+            <span class="count-badge" id="today-count">0</span>
+          </div>
+          <div class="featured-grid" id="today-featured"></div>
+          <div class="event-list" id="today-list"></div>
+        </section>
+
+        <section class="section hidden" id="upcoming-section">
+          <div class="section-head">
+            <h2>Kommende begivenheder</h2>
+            <span class="count-badge" id="upcoming-count">0</span>
+          </div>
+          <div class="event-list" id="upcoming-list"></div>
+        </section>
+
+        <div class="empty-state hidden" id="empty-state">
+          <p>Ingen begivenheder matcher dit filter.</p>
+          <button type="button" class="text-btn" id="clear-filters">Vis alle kategorier</button>
+        </div>
+
+        <div class="loading" id="loading">Henter begivenheder...</div>
+      </main>
+
+      <footer class="footer">
+        <p>Data fra lokale kilder og Ticketmaster (hvis API-nøgle er sat).</p>
+      </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

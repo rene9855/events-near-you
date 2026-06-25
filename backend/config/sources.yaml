@@ -1,0 +1,71 @@
+# Lokale datakilder — Instagram, Facebook og butikker i Aalborg
+#
+# Tilføj nye kilder her efterhånden som du opdager dem på Instagram/Facebook.
+# Instagram kræver Meta Graph API (se README) — indtil da kan du bruge website_url
+# eller manuelle events i backend/data/community_events.json
+
+city: Aalborg
+
+instagram:
+  # Format: brugernavn uden @, display-navn, kategori, valgfri website
+  - username: musikkenshus
+    name: Musikkens Hus
+    category: music
+    website_url: https://musikkenshus.dk/kalender
+
+  - username: huset.dk
+    name: Huset
+    category: music
+    website_url: https://huset.dk/kalender
+
+  - username: skraaen
+    name: Skråen
+    category: music
+    website_url: https://skraaen.dk/arrangementer/
+
+  - username: studenterhusetaalborg
+    name: Studenterhuset
+    category: food
+    website_url: https://studenterhuset.com/kalender/
+
+  - username: krea_lab_aalborg
+    name: KreaLab Aalborg
+    category: creative
+    website_url: null
+
+  - username: nordkraft
+    name: Nordkraft
+    category: culture
+    website_url: https://nordkraft.dk/kalender/
+
+  - username: aalborgkarneval
+    name: Aalborg Karneval
+    category: culture
+    website_url: null
+
+websites:
+  # Butikker/cafeer med events på egen hjemmeside (supplement til Instagram)
+  - name: MigogAalborg
+    url: https://migogaalborg.dk/kalender/
+    category: other
+    city: Aalborg
+    scraper: migogaalborg
+
+venues:
+  - id: musikkenshus
+    name: Musikkens Hus
+    city: Aalborg
+    category: music
+    enabled: true
+
+  - id: huset
+    name: Huset
+    city: Aalborg
+    category: music
+    enabled: true
+
+  - id: skraaen
+    name: Skråen
+    city: Aalborg
+    category: music
+    enabled: true
